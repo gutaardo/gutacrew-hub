@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
     ],
     links: {
       live: VALORANT_CARDS_URL,
-      github: 'https://github.com/Gutii16/valorant-cards',
+      github: 'https://github.com/gutaardo/valorant-cards',
     },
   },
   {
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
       'Repositorio público listo para inspección técnica',
     ],
     links: {
-      github: 'https://github.com/Gutii16/obs-valorant-twitch-alerts',
+      github: 'https://github.com/gutaardo/obs-valorant-twitch-alerts',
     },
   },
   {
@@ -105,7 +105,7 @@ export const PROJECTS: Project[] = [
     ],
     links: {
       live: 'https://gutacrew.com',
-      github: 'https://github.com/Gutii16/gutacrew-hub',
+      github: 'https://github.com/gutaardo/gutacrew-hub',
     },
   },
   {
@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
       'Diseñado para convivir con obs-valorant-twitch-alerts',
     ],
     links: {
-      github: 'https://github.com/Gutii16',
+      github: 'https://github.com/gutaardo',
     },
   },
 ];

@@ -41,16 +41,16 @@ export function Footer() {
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://github.com/Gutii16"
+              href="https://github.com/gutaardo"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition hover:text-[#10b981]"
             >
-              <span>GitHub @Gutii16</span>
+              <span>GitHub @gutaardo</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
-              href="https://github.com/Gutii16/obs-valorant-twitch-alerts"
+              href="https://github.com/gutaardo/obs-valorant-twitch-alerts"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 transition hover:text-[#f59e0b]"
@@ -63,7 +63,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-white/8 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} GutaCrew (@gutaardo16_ / Gutii16). Todos
+            © {new Date().getFullYear()} GutaCrew (@gutaardo16_ / gutaardo). Todos
             los derechos reservados.
           </p>
           <p className="inline-flex items-center gap-1.5 rounded-md border border-white/8 bg-white/[0.02] px-2.5 py-1 font-mono text-[11px] text-slate-300">

@@ -12,7 +12,7 @@ Web principal híbrida de **GutaCrew (`@gutaardo16_`)**: punto de encuentro de l
   - Instrumentado con Vercel Custom Metrics (`twitch.status.check` y `twitch.status.duration_ms`).
 - **Catálogo de proyectos filtrable (`data/projects.ts`)**:
   - Filtrado por categoría y búsqueda instantánea.
-  - Incluye enlaces directos a **`valorant-cards`** y **[`obs-valorant-twitch-alerts`](https://github.com/Gutii16/obs-valorant-twitch-alerts)**, además de proyectos del ecosistema GutaCrew.
+  - Incluye enlaces directos a **`valorant-cards`** y **[`obs-valorant-twitch-alerts`](https://github.com/gutaardo/obs-valorant-twitch-alerts)**, además de proyectos del ecosistema GutaCrew.
 
 ## Desarrollo local
 

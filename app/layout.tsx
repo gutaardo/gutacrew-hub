@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     'valorant-cards',
     'obs-valorant-twitch-alerts',
   ],
-  authors: [{ name: 'GutaCrew (@gutaardo16_ / Gutii16)' }],
+  authors: [{ name: 'GutaCrew (@gutaardo16_ / gutaardo)' }],
   openGraph: {
     url: 'https://gutacrew.com',
     siteName: 'GutaCrew Hub',

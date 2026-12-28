@@ -80,7 +80,7 @@ export function Navbar() {
           </a>
 
           <a
-            href="https://github.com/Gutii16"
+            href="https://github.com/gutaardo"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-[#f59e0b]/40 hover:text-white sm:inline-flex"
