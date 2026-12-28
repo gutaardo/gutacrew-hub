@@ -42,11 +42,11 @@ export function HeroSection() {
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-[#e11d48]/50 bg-black shadow-[0_0_32px_-6px_rgba(225,29,72,0.75)]">
               <Image
-                src="/brand/logo-primary.jpg"
-                alt="Emblema oficial GutaCrew"
+                src="/brand/avatar-profile.jpg"
+                alt="Foto de perfil @gutaardo16_"
                 fill
                 sizes="56px"
-                className="object-cover"
+                className="object-cover object-top"
                 priority
               />
             </div>

@@ -50,10 +50,10 @@ export const metadata: Metadata = {
     locale: 'es_ES',
     images: [
       {
-        url: '/brand/logo-primary.jpg',
-        width: 1024,
-        height: 1024,
-        alt: 'Logo principal de GutaCrew (@gutaardo16_)',
+        url: '/brand/avatar-profile.jpg',
+        width: 1080,
+        height: 1440,
+        alt: 'Foto de perfil de GutaCrew (@gutaardo16_)',
       },
     ],
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: 'GutaCrew Hub — @gutaardo16_ & Portafolio Técnico IA',
     description:
       'Comunidad GutaCrew en Twitch y portafolio técnico de proyectos construidos con IA.',
-    images: ['/brand/logo-primary.jpg'],
+    images: ['/brand/avatar-profile.jpg'],
   },
 };
 

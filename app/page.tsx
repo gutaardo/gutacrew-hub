@@ -15,21 +15,22 @@ export default async function HomePage() {
   return (
     <TwitchStatusProvider initialStatus={initialTwitchStatus}>
       <div className="relative min-h-screen bg-[#07090d]">
-        {/* Fondo semitransparente con imagen secundaria GutaCrew */}
+        {/* Fondo semitransparente con logo Ghostface GutaCrew */}
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+          className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
         >
-          <Image
-            src="/brand/bg-secondary.jpg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-top opacity-[0.16] mix-blend-luminosity"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#07090d]/70 via-[#07090d]/55 to-[#07090d]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,transparent_15%,#07090d_82%)]" />
+          <div className="relative h-[85vh] w-[85vh] max-h-[820px] max-w-[820px]">
+            <Image
+              src="/brand/ghostface-bg.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 768px) 90vw, 820px"
+              className="object-contain opacity-[0.14] mix-blend-screen"
+            />
+          </div>
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,#07090d_88%)]" />
         </div>
 
         {/* Rejilla táctica sutil de fondo con desvanecimiento */}

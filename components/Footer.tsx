@@ -10,11 +10,11 @@ export function Footer() {
             <div className="flex items-center gap-2.5">
               <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[#e11d48]/45 bg-black">
                 <Image
-                  src="/brand/logo-primary.jpg"
-                  alt="GutaCrew Logo"
+                  src="/brand/avatar-profile.jpg"
+                  alt="Foto de perfil @gutaardo16_"
                   fill
                   sizes="36px"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </span>
               <span className="font-display text-base font-bold tracking-wide text-white">
