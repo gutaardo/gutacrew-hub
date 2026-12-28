@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #07090d;
+  --bg-surface: #0c1017;
+  --bg-elevated: #111723;
+  --accent-crimson: #e11d48;
+  --accent-emerald: #10b981;
+  --accent-gold: #f59e0b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+}
+
+@theme inline {
+  --color-obsidian: #07090d;
+  --color-surface: #0c1017;
+  --color-elevated: #111723;
+  --color-crimson: #e11d48;
+  --color-emerald: #10b981;
+  --color-gold: #f59e0b;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: #f4f6fb;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: #f4f6fb;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Rejilla táctica sutil GutaCrew */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tactical-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(225, 29, 72, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tactical-card {
+  background: linear-gradient(
+    180deg,
+    rgba(17, 23, 35, 0.86) 0%,
+    rgba(11, 15, 23, 0.94) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 18px 42px -24px rgba(0, 0, 0, 0.85);
+}
+
+.tactical-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+::selection {
+  background-color: rgba(225, 29, 72, 0.35);
+  color: #ffffff;
+}
