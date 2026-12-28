@@ -39,11 +39,24 @@ export function HeroSection() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
         {/* Columna izquierda: Identidad híbrida */}
         <div className="lg:col-span-7">
-          <div className="mb-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-slate-300">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
-            <span>SISTEMA OPERATIVO</span>
-            <span className="text-slate-600">{'//'}</span>
-            <span className="text-[#f59e0b]">COMUNIDAD + IA LAB</span>
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-[#e11d48]/50 bg-black shadow-[0_0_32px_-6px_rgba(225,29,72,0.75)]">
+              <Image
+                src="/brand/logo-primary.jpg"
+                alt="Emblema oficial GutaCrew"
+                fill
+                sizes="56px"
+                className="object-cover"
+                priority
+              />
+            </div>
+
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-xs text-slate-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+              <span>SISTEMA OPERATIVO</span>
+              <span className="text-slate-600">{'//'}</span>
+              <span className="text-[#f59e0b]">COMUNIDAD + IA LAB</span>
+            </div>
           </div>
 
           <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">

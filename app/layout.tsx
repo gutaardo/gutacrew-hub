@@ -48,6 +48,21 @@ export const metadata: Metadata = {
       'Comunidad GutaCrew en Twitch y laboratorio técnico de herramientas gaming, OBS y software construido con IA.',
     type: 'website',
     locale: 'es_ES',
+    images: [
+      {
+        url: '/brand/logo-primary.jpg',
+        width: 1024,
+        height: 1024,
+        alt: 'Logo principal de GutaCrew (@gutaardo16_)',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'GutaCrew Hub — @gutaardo16_ & Portafolio Técnico IA',
+    description:
+      'Comunidad GutaCrew en Twitch y portafolio técnico de proyectos construidos con IA.',
+    images: ['/brand/logo-primary.jpg'],
   },
 };
 

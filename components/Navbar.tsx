@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ExternalLink, Radio } from 'lucide-react';
 import { useTwitchStatus } from './TwitchStatusProvider';
 
@@ -10,9 +11,16 @@ export function Navbar() {
     <header className="sticky top-0 z-50 border-b border-white/8 bg-[#07090d]/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#inicio" className="group flex items-center gap-3">
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#e11d48]/40 bg-[#e11d48]/12 font-display text-sm font-bold tracking-wider text-white transition group-hover:border-[#e11d48] group-hover:bg-[#e11d48]/20">
-            GC
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#10b981] ring-2 ring-[#07090d]" />
+          <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg border border-[#e11d48]/50 bg-black shadow-[0_0_20px_-6px_rgba(225,29,72,0.7)] transition group-hover:border-[#e11d48]">
+            <Image
+              src="/brand/logo-primary.jpg"
+              alt="GutaCrew Logo"
+              fill
+              sizes="40px"
+              className="object-cover"
+              priority
+            />
+            <span className="absolute right-0.5 bottom-0.5 h-2 w-2 rounded-full bg-[#10b981] ring-2 ring-[#07090d]" />
           </span>
           <div className="leading-tight">
             <span className="block font-display text-sm font-bold tracking-wide text-white">

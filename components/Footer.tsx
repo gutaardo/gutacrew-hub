@@ -1,14 +1,21 @@
+import Image from 'next/image';
 import { Lock, ArrowUpRight } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/8 bg-[#05070a]">
+    <footer className="border-t border-white/8 bg-[#05070a]/90 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#e11d48]/40 bg-[#e11d48]/12 font-display text-xs font-bold text-white">
-                GC
+              <span className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-[#e11d48]/45 bg-black">
+                <Image
+                  src="/brand/logo-primary.jpg"
+                  alt="GutaCrew Logo"
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
               </span>
               <span className="font-display text-base font-bold tracking-wide text-white">
                 GutaCrew Hub
