@@ -13,13 +13,14 @@ import {
 } from 'lucide-react';
 import type { RecapApiResponse } from '@/app/api/valorant-recap/route';
 
-type RatioKey = '4-5' | '1-1' | '9-16' | '16-9';
+type RatioKey = '4-5' | '1-1' | '9-16' | '16-9' | '3col';
 
 const RATIO_META: Record<RatioKey, { label: string; w: number; h: number }> = {
   '4-5': { label: '4:5 · Post IG', w: 560, h: 700 },
   '1-1': { label: '1:1 · Cuadrado', w: 620, h: 620 },
   '9-16': { label: '9:16 · Stories / TikTok', w: 460, h: 818 },
   '16-9': { label: '16:9 · X / YouTube', w: 920, h: 518 },
+  '3col': { label: '3 Columnas · Póster (32+)', w: 1260, h: 840 },
 };
 
 function todayMadridIso(): string {
@@ -61,8 +62,24 @@ export function ValorantRecapClient() {
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [exporting, setExporting] = React.useState(false);
+  const [previewScale, setPreviewScale] = React.useState(1);
 
   const cardRef = React.useRef<HTMLDivElement | null>(null);
+  const stageRef = React.useRef<HTMLElement | null>(null);
+
+  // Auto-scale preview so wide cards (16:9, 3col) NEVER clip horizontally on any screen
+  React.useEffect(() => {
+    function updateScale() {
+      const stage = stageRef.current;
+      if (!stage) return;
+      const availW = Math.max(300, stage.clientWidth - 40);
+      const targetW = RATIO_META[ratio].w;
+      setPreviewScale(Math.min(1, availW / targetW));
+    }
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, [ratio]);
 
   const fetchRecap = React.useCallback(async () => {
     setLoading(true);
@@ -112,11 +129,32 @@ export function ValorantRecapClient() {
         backgroundColor: '#0B0B0E',
         useCORS: true,
         logging: false,
+        onclone: (clonedDoc: Document) => {
+          const scaler = clonedDoc.getElementById('recapPreviewScaler');
+          if (scaler) {
+            scaler.style.transform = 'none';
+            scaler.style.width = 'auto';
+            scaler.style.height = 'auto';
+          }
+        },
       });
-      const link = document.createElement('a');
-      link.download = `gutacrew-valorant-${ratio}-p${data?.page ?? 1}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
+      await new Promise<void>((resolve, reject) => {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            reject(new Error('No se pudo generar el PNG'));
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = `gutacrew-valorant-${ratio}-p${data?.page ?? 1}.png`;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 3000);
+          resolve();
+        }, 'image/png');
+      });
     } finally {
       setExporting(false);
     }
@@ -166,9 +204,10 @@ export function ValorantRecapClient() {
   }, [fromDate, toDate]);
 
   const dims = RATIO_META[ratio];
-  const isFullList = pageSize > 10 || pageMatches.length > 10;
-  const isTwoCol = (ratio === '16-9' && pageMatches.length > 3) || (isFullList && ratio === '16-9');
-  const isDense = (!isTwoCol && pageMatches.length > 6) || isFullList;
+  const isThreeCol = ratio === '3col';
+  const isFullList = pageSize > 10 || pageMatches.length > 10 || isThreeCol;
+  const isTwoCol = !isThreeCol && ratio === '16-9' && pageMatches.length > 3;
+  const isDense = isThreeCol || (!isTwoCol && pageMatches.length > 6) || isFullList;
 
   return (
     <div className="min-h-screen bg-[#07090d] text-slate-100">
@@ -337,7 +376,9 @@ export function ValorantRecapClient() {
                 <select
                   value={pageSize}
                   onChange={(e) => {
-                    setPageSize(Number(e.target.value));
+                    const nextSize = Number(e.target.value);
+                    setPageSize(nextSize);
+                    if (nextSize > 10) setRatio('3col');
                     setPage(1);
                   }}
                   className="w-full rounded-lg border border-white/10 bg-[#0b0b0e] px-2.5 py-1.5 font-mono text-xs text-white"
@@ -377,6 +418,8 @@ export function ValorantRecapClient() {
                   type="button"
                   onClick={() => setRatio(key)}
                   className={`rounded-lg border px-2.5 py-2 font-mono text-[11px] font-semibold transition ${
+                    key === '3col' ? 'col-span-2' : ''
+                  } ${
                     ratio === key
                       ? 'border-[#ff2e4c]/70 bg-[#ff2e4c]/15 text-white'
                       : 'border-white/10 bg-[#0b0b0e] text-slate-300 hover:border-white/25'
@@ -401,12 +444,24 @@ export function ValorantRecapClient() {
         </aside>
 
         {/* Right Preview Stage */}
-        <section className="flex flex-col items-center justify-start overflow-x-auto rounded-2xl border border-white/8 bg-[#050609] p-5">
+        <section
+          ref={stageRef}
+          className="flex flex-col items-start justify-start overflow-x-auto rounded-2xl border border-white/8 bg-[#050609] p-5"
+        >
           {error ? (
-            <div className="my-16 max-w-md rounded-xl border border-[#ff2e4c]/40 bg-[#ff2e4c]/10 p-5 text-center font-mono text-xs text-rose-200">
+            <div className="my-16 mx-auto max-w-md rounded-xl border border-[#ff2e4c]/40 bg-[#ff2e4c]/10 p-5 text-center font-mono text-xs text-rose-200">
               {error}
             </div>
           ) : (
+            <div
+              id="recapPreviewScaler"
+              className="mx-auto origin-top-left"
+              style={{
+                width: dims.w * previewScale,
+                transform: previewScale < 1 ? `scale(${previewScale})` : undefined,
+                transformOrigin: 'top left',
+              }}
+            >
             <div
               ref={cardRef}
               style={{
@@ -551,9 +606,11 @@ export function ValorantRecapClient() {
               {/* Match List */}
               <div
                 className={`relative z-10 my-3 flex-1 ${
-                  isTwoCol
-                    ? 'grid grid-cols-2 content-center gap-2'
-                    : `flex flex-col justify-center ${isDense ? 'gap-1.5' : 'gap-2'}`
+                  isThreeCol
+                    ? 'grid grid-cols-3 content-start gap-2'
+                    : isTwoCol
+                      ? 'grid grid-cols-2 content-center gap-2'
+                      : `flex flex-col justify-center ${isDense ? 'gap-1.5' : 'gap-2'}`
                 }`}
               >
                 {loading && !data ? (
@@ -581,8 +638,12 @@ export function ValorantRecapClient() {
                     return (
                       <div
                         key={m.matchId}
-                        className={`grid grid-cols-[36px_1.15fr_54px_1.15fr_66px] items-center gap-2 rounded-xl border border-white/8 border-l-[3.5px] ${
-                          isDense ? 'px-2.5 py-1.5' : 'px-3 py-2'
+                        className={`grid items-center gap-1.5 rounded-xl border border-white/8 border-l-[3.5px] ${
+                          isThreeCol
+                            ? 'grid-cols-[30px_1fr_44px_92px_54px] px-2 py-1.5'
+                            : isDense
+                              ? 'grid-cols-[36px_1.15fr_54px_1.15fr_66px] px-2.5 py-1.5'
+                              : 'grid-cols-[36px_1.15fr_54px_1.15fr_66px] px-3 py-2'
                         } ${borderCls}`}
                       >
                         <div
@@ -654,6 +715,7 @@ export function ValorantRecapClient() {
                 <span className="font-bold text-slate-300">linktr.ee/gutaardo16_</span>
                 <span className="font-bold text-[#ff2e4c]">gutacrew.com</span>
               </div>
+            </div>
             </div>
           )}
         </section>
