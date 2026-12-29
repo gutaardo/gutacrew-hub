@@ -42,6 +42,9 @@ export function Navbar() {
           <a href="#proyectos" className="transition hover:text-white">
             Proyectos
           </a>
+          <a href="/recap" className="transition hover:text-white">
+            Valorant Recap
+          </a>
           <a href="#comunidad" className="transition hover:text-white">
             Comunidad
           </a>
