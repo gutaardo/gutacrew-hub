@@ -603,26 +603,26 @@ export function ValorantRecapClient() {
                 </div>
               </div>
 
-              {/* Match List */}
+              {/* Match List (column-first vertical order in 2/3-col layouts: newest top-left -> oldest bottom-right) */}
               <div
                 className={`relative z-10 my-3 flex-1 ${
                   isThreeCol
-                    ? 'grid grid-cols-3 content-start gap-2'
+                    ? 'grid grid-cols-3 items-start gap-2.5'
                     : isTwoCol
-                      ? 'grid grid-cols-2 content-center gap-2'
+                      ? 'grid grid-cols-2 items-start gap-2.5'
                       : `flex flex-col justify-center ${isDense ? 'gap-1.5' : 'gap-2'}`
                 }`}
               >
                 {loading && !data ? (
-                  <div className="text-center font-mono text-xs text-slate-400">
+                  <div className="col-span-full text-center font-mono text-xs text-slate-400">
                     Cargando partidas competitivas...
                   </div>
                 ) : pageMatches.length === 0 ? (
-                  <div className="text-center font-mono text-xs text-slate-400">
+                  <div className="col-span-full text-center font-mono text-xs text-slate-400">
                     No hay partidas competitivas en este rango de fechas.
                   </div>
-                ) : (
-                  pageMatches.map((m) => {
+                ) : (() => {
+                  const renderMatchCard = (m: (typeof pageMatches)[number]) => {
                     const borderCls =
                       m.result === 'W'
                         ? 'border-l-[#10b981] bg-gradient-to-r from-[#10b981]/10 to-[#121217]/90'
@@ -697,8 +697,23 @@ export function ValorantRecapClient() {
                         </div>
                       </div>
                     );
-                  })
-                )}
+                  };
+
+                  if (isThreeCol || isTwoCol) {
+                    const colCount = isThreeCol ? 3 : 2;
+                    const perCol = Math.ceil(pageMatches.length / colCount);
+                    return Array.from({ length: colCount }, (_, colIdx) => {
+                      const slice = pageMatches.slice(colIdx * perCol, (colIdx + 1) * perCol);
+                      return (
+                        <div key={colIdx} className="flex min-w-0 flex-col gap-2">
+                          {slice.map(renderMatchCard)}
+                        </div>
+                      );
+                    });
+                  }
+
+                  return pageMatches.map(renderMatchCard);
+                })()}
               </div>
 
               {/* Footer */}
