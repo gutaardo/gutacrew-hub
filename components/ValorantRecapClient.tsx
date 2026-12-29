@@ -628,13 +628,15 @@ export function ValorantRecapClient() {
                         ? 'border-l-[#10b981] bg-gradient-to-r from-[#10b981]/10 to-[#121217]/90'
                         : m.result === 'L'
                           ? 'border-l-[#ff2e4c] bg-gradient-to-r from-[#ff2e4c]/10 to-[#121217]/90'
-                          : 'border-l-slate-400 bg-[#121217]/90';
+                          : 'border-l-[#facc15] bg-gradient-to-r from-[#facc15]/12 to-[#121217]/90';
                     const rrCls =
-                      m.rrChange > 0
-                        ? 'text-[#10b981]'
-                        : m.rrChange < 0
-                          ? 'text-[#ff2e4c]'
-                          : 'text-slate-300';
+                      m.result === 'D'
+                        ? 'text-[#facc15]'
+                        : m.rrChange > 0
+                          ? 'text-[#10b981]'
+                          : m.rrChange < 0
+                            ? 'text-[#ff2e4c]'
+                            : 'text-slate-300';
                     return (
                       <div
                         key={m.matchId}
@@ -654,7 +656,7 @@ export function ValorantRecapClient() {
                               ? 'border-[#10b981]/55'
                               : m.result === 'L'
                                 ? 'border-[#ff2e4c]/55'
-                                : 'border-white/15'
+                                : 'border-[#facc15]/60'
                           }`}
                         >
                           {m.agentIcon ? (
