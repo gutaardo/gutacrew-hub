@@ -98,7 +98,7 @@ export async function GET(req: NextRequest) {
   const page = Math.max(1, Number.parseInt(searchParams.get('page') || '1', 10) || 1);
   const pageSize = Math.max(
     1,
-    Math.min(12, Number.parseInt(searchParams.get('pageSize') || '6', 10) || 6),
+    Math.min(50, Number.parseInt(searchParams.get('pageSize') || '6', 10) || 6),
   );
 
   const encName = encodeURIComponent(riotName);

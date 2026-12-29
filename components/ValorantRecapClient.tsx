@@ -166,8 +166,9 @@ export function ValorantRecapClient() {
   }, [fromDate, toDate]);
 
   const dims = RATIO_META[ratio];
-  const isTwoCol = ratio === '16-9' && pageMatches.length > 3;
-  const isDense = !isTwoCol && pageMatches.length > 6;
+  const isFullList = pageSize > 10 || pageMatches.length > 10;
+  const isTwoCol = (ratio === '16-9' && pageMatches.length > 3) || (isFullList && ratio === '16-9');
+  const isDense = (!isTwoCol && pageMatches.length > 6) || isFullList;
 
   return (
     <div className="min-h-screen bg-[#07090d] text-slate-100">
@@ -345,6 +346,7 @@ export function ValorantRecapClient() {
                   <option value={6}>6 partidas</option>
                   <option value={8}>8 partidas</option>
                   <option value={10}>10 partidas</option>
+                  <option value={50}>Todas (lista completa)</option>
                 </select>
               </div>
               <div>
@@ -407,7 +409,11 @@ export function ValorantRecapClient() {
           ) : (
             <div
               ref={cardRef}
-              style={{ width: dims.w, height: dims.h }}
+              style={{
+                width: dims.w,
+                height: isFullList ? 'auto' : dims.h,
+                minHeight: dims.h,
+              }}
               className="relative flex shrink-0 flex-col justify-between overflow-hidden rounded-[22px] border border-white/10 bg-[#0b0b0e] p-6 shadow-2xl"
             >
               {/* Background Main GT Logo */}
